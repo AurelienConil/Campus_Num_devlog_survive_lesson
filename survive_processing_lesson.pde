@@ -3,9 +3,9 @@ float pos_joueur_x = 450;  // Position sûre au démarrage
 float pos_joueur_y = 200;
 float diametre_joueur = 30;
 
-// Création de 4 obstacles
-float[] pos_obstacles_x = {80, 300, 200, 120};
-float[] pos_obstacles_y = {100, 200, 300, 400};
+// Création de 8 obstacles
+float[] pos_obstacles_x = {80, 300, 200, 120, 400, 50, 350, 150};
+float[] pos_obstacles_y = {100, 200, 300, 400, 150, 350, 50, 250};
 float diametre_obstacle = 30;
 
 // Bonus
@@ -104,35 +104,26 @@ void afficher_joueur() {
 
 
 void mise_a_jour_obstacles() {
-  pos_obstacles_x[0] = pos_obstacles_x[0] + 5;
-  pos_obstacles_x[1] = pos_obstacles_x[1] + 5;
-  pos_obstacles_x[2] = pos_obstacles_x[2] + 5;
-  pos_obstacles_x[3] = pos_obstacles_x[3] + 5;
+  for (int index = 0; index < pos_obstacles_x.length; index++) {
+    pos_obstacles_x[index] = pos_obstacles_x[index] + 5;
+  }
 }
 
 
 void bloquer_obstacles_hors_ecran() {
-  if (pos_obstacles_x[0] > width) {
-    pos_obstacles_x[0] = 0;
-  }
-  if (pos_obstacles_x[1] > width) {
-    pos_obstacles_x[1] = 0;
-  }
-  if (pos_obstacles_x[2] > width) {
-    pos_obstacles_x[2] = 0;
-  }
-  if (pos_obstacles_x[3] > width) {
-    pos_obstacles_x[3] = 0;
+  for (int index = 0; index < pos_obstacles_x.length; index++) {
+    if (pos_obstacles_x[index] > width) {
+      pos_obstacles_x[index] = 0;
+    }
   }
 }
 
 
 void afficher_obstacles() {
-    fill(255, 0, 0);
-    circle(pos_obstacles_x[0], pos_obstacles_y[0], diametre_obstacle);
-    circle(pos_obstacles_x[1], pos_obstacles_y[1], diametre_obstacle);
-    circle(pos_obstacles_x[2], pos_obstacles_y[2], diametre_obstacle);
-    circle(pos_obstacles_x[3], pos_obstacles_y[3], diametre_obstacle);
+  fill(255, 0, 0);
+  for (int index = 0; index < pos_obstacles_x.length; index++) {
+    circle(pos_obstacles_x[index], pos_obstacles_y[index], diametre_obstacle);
+  }
 }
 
 
@@ -156,26 +147,12 @@ void afficher_bonus() {
 }
 
 void tester_collision() {
-    // Diminue le score avec un obstacle (pour chaque obstacle)
-    float distance_obstacle0 = dist(pos_joueur_x, pos_joueur_y, pos_obstacles_x[0], pos_obstacles_y[0]);
-    float distance_obstacle1 = dist(pos_joueur_x, pos_joueur_y, pos_obstacles_x[1], pos_obstacles_y[1]);
-    float distance_obstacle2 = dist(pos_joueur_x, pos_joueur_y, pos_obstacles_x[2], pos_obstacles_y[2]);
-    float distance_obstacle3 = dist(pos_joueur_x, pos_joueur_y, pos_obstacles_x[3], pos_obstacles_y[3]);
-    
-    if (distance_obstacle0 < 40 ) {
+    // Diminue le score avec chaque obstacle
+    for (int index = 0; index < pos_obstacles_x.length; index++) {
+      float distance = dist(pos_joueur_x, pos_joueur_y, pos_obstacles_x[index], pos_obstacles_y[index]);
+      if (distance < 40) {
         score = score - 1;
-    }
-
-    if ( distance_obstacle1 < 40 ) {
-        score = score - 1;
-    }
-
-    if (distance_obstacle2 < 40 ) {
-        score = score - 1;
-    }
-
-    if ( distance_obstacle2 < 40 ) {
-        score = score - 1;
+      }
     }
 
     // Augmente le score avec le bonus
