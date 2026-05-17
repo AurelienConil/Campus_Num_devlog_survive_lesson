@@ -24,27 +24,34 @@ void setup() {
 
 void draw() {
 
-    background(250);
+    if (score > 0) {
+      background(250);
 
-    // JOUEUR : Mise à jour, affichage
-    mise_a_jour_joueur();
-    bloquer_joueur_hors_ecran();
-    afficher_joueur();
+      // JOUEUR : Mise à jour, affichage
+      mise_a_jour_joueur();
+      bloquer_joueur_hors_ecran();
+      afficher_joueur();
 
-    // BONUS : Mise à jour, limitation, affichage
-    mise_a_jour_bonus();
-    bloquer_bonus_hors_ecran();
-    afficher_bonus();
+      // BONUS : Mise à jour, limitation, affichage
+      mise_a_jour_bonus();
+      bloquer_bonus_hors_ecran();
+      afficher_bonus();
 
+      // OBSTACLES
+      mise_a_jour_obstacles();
+      bloquer_obstacles_hors_ecran();
+      afficher_obstacles();
 
-    // OBSTACLES (de l'étape 1)
-    mise_a_jour_obstacles();
-    bloquer_obstacles_hors_ecran();
-    afficher_obstacles();
-
-    // TESTS COLLISION ET AFFICHAGE
-    tester_collision();
-    afficher_score();
+      // TESTS COLLISION ET AFFICHAGE
+      tester_collision();
+      afficher_score();
+    } else {
+      background(0);
+      fill(255);
+      textSize(40);
+      text("FIN DU JEU", 170, 200);
+      text(score, 250, 350);
+    }
 
 
 

@@ -1,66 +1,51 @@
 # Survive Processing Lesson
 
-## Étape 7 : Boucles for et la puissance des tableaux
+## Étape 8 : Écran de fin de jeu (Game Over)
 
+### Objectif
+
+Ajouter une logique de fin de jeu : quand le score atteint 0 (ou moins), afficher un écran "FIN DU JEU" au lieu de continuer le jeu.
 
 ---
 
 ## Ce que vous devez faire
 
-Convertissez votre copier-coller de l'étape 6 en **boucles for**.
+Modifiez la fonction `draw()` pour **arrêter le jeu quand le score est épuisé**.
 
-### Indications générales
+### Structure de draw()
 
-Pour chaque fonction qui traite tous les obstacles, remplacez les **4 (ou 8) lignes répétées** par une **boucle for** :
+La structure doit ressembler à :
 
 ```processing
-for (int index = 0; index < pos_obstacles_x.length; index++) {
-    // Code qui s'exécute pour chaque obstacle
-    // Utilisez 'index' pour accéder à l'obstacle courant
+void draw() {
+    background(...);
+    
+    if (score > 0) {
+        // Tout le code du jeu (joueur, bonus, obstacles, collision, score)
+        ...
+    } else {
+        // Affichage de l'écran de fin
+        // Fond noir
+        // "FIN DU JEU" en blanc
+        // Le score final
+    }
 }
 ```
 
-**Aide théorique** : Voir [MEMO_ARRAY.md](MEMO_ARRAY.md) pour comprendre les boucles for
+### Indications
 
-### Les 4 fonctions à converter
+**Partie 1 : Vérifier si le jeu est encore actif**
+- Mettez tout votre code de jeu dans un bloc `if (score > 0)`
 
-1. **`mise_a_jour_obstacles()`** : Boucle + modification de `pos_obstacles_x[index]`
-2. **`bloquer_obstacles_hors_ecran()`** : Boucle + condition `if` dedans
-3. **`afficher_obstacles()`** : Boucle + appel `circle()` dedans
-4. **`tester_collision()`** : Boucle + calcul distance et vérification collision
+**Partie 2 : Écran de fin**
+- Quand `score <= 0`, affichez un écran noir avec :
+  - Le texte "FIN DU JEU" au centre
+  - Le score final (nombre de points perdus, nombre de bonus gagnés, etc.)
 
----
-
-## Test 1 : Vérifiez que ça fonctionne avec 8 obstacles
-
-1. Lancez le sketch
-2. Vérifiez que vous voyez **8 cercles rouges** (et non 4)
-3. Vérifiez que tout fonctionne (mouvement, collision, etc.)
-
----
-
-### La révolution : Passer de 4 à 8 obstacles en 2 lignes
-
-À l'étape 6, ajouter 4 obstacles supplémentaires aurait signifié **réécrire 12 lignes** dans chaque fonction.
-
-Maintenant que vous utiliser des boucles for,  vous changez juste **2 lignes** - les tableaux initiaux :
-
-```processing
-// Avant (4 obstacles)
-float[] pos_obstacles_x = {80, 300, 200, 120};
-float[] pos_obstacles_y = {100, 200, 300, 400};
-
-// Après (8 obstacles)
-float[] pos_obstacles_x = {80, 300, 200, 120, 400, 50, 350, 150};
-float[] pos_obstacles_y = {100, 200, 300, 400, 150, 350, 50, 250};
-```
-
-**Tout le reste du code fonctionne sans modification !**
+**Fonctions utiles** :
+- `background(0)` pour un fond noir
+- `fill(255)` pour du texte blanc
+- `textSize(40)` pour la taille
+- `text("texte", x, y)` pour afficher
 
 ---
-
-## La puissance de `.length`
-
-La magic : `pos_obstacles_x.length` = le nombre d'éléments du tableau.
-
-Vous pouvez avoir **4, 8, 12, 100 obstacles** - la boucle s'adapte automatiquement !
