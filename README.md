@@ -46,5 +46,6 @@ Le principe est que les élèves améliorent le jeu le jeu une fois qu'ils l'ont
 - Déplacement aléatoire les obstacles sur Y
 - Accelerer la vitesse de jeu, soit linéairement en fonction du temps, soit par des niveaux.
 - Version 2 joueurs
+- Amélioration de la gestion des touches, à l'aide d'un tableau de touche appuyées
 
 
