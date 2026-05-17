@@ -1,13 +1,6 @@
 # Survive Processing Lesson
 
-## Étape 5 : Collisions et score
-
-Cette étape est complexe car elle introduit plusieurs nouveaux concepts. **Travaillez en trois phases** :
-1. Collision avec les obstacles ( même si il n'y en a qu'un pour le moment)
-2. Affichage du score
-3. Collision avec le bonus
-
----
+## Étape 6 : Plusieurs obstacles avec des tableaux
 
 ### Structure de la fonction `draw()`
 
@@ -27,10 +20,10 @@ void draw() {
     bloquer_bonus_hors_ecran();
     afficher_bonus();
     
-    // OBSTACLES
-    mise_a_jour_obstacle();
-    bloquer_obstacle_hors_ecran();
-    afficher_obstacle();
+    // OBSTACLES (Attention: maintenant au pluriel!)
+    mise_a_jour_obstacles(); // obstacles avec un s
+    bloquer_obstacles_hors_ecran(); // obstacles avec un s
+    afficher_obstacles(); // obstacles avec un s
     
     // COLLISIONS ET SCORE
     tester_collision();
@@ -40,147 +33,145 @@ void draw() {
 
 ---
 
-## Préparation : Créer la variable score
+## Objectif
 
-Avant de commencer les trois phases, créez une variable globale pour le score au début de votre fichier (avec les autres variables) :
+Gérer **plusieurs obstacles** en utilisant des **tableaux** au lieu d'une seule variable. Les fonctions passent au pluriel.
 
-```processing
-int score = 50;  // Le joueur commence avec 50 points
-```
+### Important : Attention au changement ⚠️
 
-**Remarques** :
-- `int` au lieu de `float` car le score est un nombre entier
-- Cette variable peut être modifiée partout dans le code (joueur global)
-- Elle persiste pendant tout le jeu
+Les noms des fonctions changent de `obstacle` (singulier) à `obstacles` (pluriel). Vous devez mettre à jour les appels dans `draw()` !
 
 ---
 
-## Phase 1 : Collision avec les obstacles
+## Concept : Les tableaux
 
-### Objectif
-
-Détecter quand le joueur touche un obstacle et réduire le score de 1.
-
-### Concepts clés
-
-#### La distance entre deux points
-
-Pour vérifier si deux cercles se touchent, on calcule la **distance** entre leurs centres avec la fonction `dist()`.
-
-**La fonction `dist()` :**
+Au lieu d'avoir une seule position pour l'obstacle :
 ```processing
-dist(x1, y1, x2, y2)
+float pos_obstacle_x = 80;
+float pos_obstacle_y = 380;
 ```
 
-Elle prend 4 paramètres :
-- `x1, y1` : les coordonnées du premier point
-- `x2, y2` : les coordonnées du second point
-
-Elle retourne la **distance** en pixels entre ces deux points.
-
-**Exemple concret :**
+On crée des **tableaux** pour stocker plusieurs positions :
 ```processing
-// Joueur à la position (200, 150)
-// Obstacle à la position (300, 200)
-float distance = dist(200, 150, 300, 200);
-// distance contient maintenant la valeur 141.4 (approximativement)
+float[] pos_obstacles_x = { 80, 250, 400, 150 };
+float[] pos_obstacles_y = { 380, 200, 100, 350 };
+float diametre_obstacle = 30;
 ```
 
-#### Rayon de collision
+Chaque obstacle a un **indice** (position dans le tableau) :
+- Obstacle 0 : position (80, 380)
+- Obstacle 1 : position (250, 200)
+- Obstacle 2 : position (400, 100)
+- Obstacle 3 : position (150, 350)
 
-Deux cercles se touchent quand la distance entre leurs centres est **inférieure à la somme de leurs rayons** :
+**Aide théorique** : Voir [MEMO_ARRAY.md](MEMO_ARRAY.md)
 
+---
+
+## Ce que vous devez faire
+
+### 1. Créer les tableaux des obstacles
+
+Remplacez vos variables d'obstacle unique par des tableaux :
+
+```processing
+float[] pos_obstacles_x = { ... à compléter ... };
+float[] pos_obstacles_y = { ... à compléter ... };
+float diametre_obstacle = 30;
 ```
-si le diametre du joueur est 50 et que le diametre  de l'obstacle est obstacle 20
 
-= 50/2 + 20/2 = 35
-Si distance < 35 : alors les cercles se touchent !
-Adaptez en fonction de vos diamètres
+**Indices** :
+- Créez au moins 3-4 obstacles
+- Distribuez-les sur l'écran avec des positions différentes
+- Les deux tableaux doivent avoir la même longueur
+
+---
+
+## POINT CRUCIAL : Les indices sont obligatoires
+
+**Ceci ne fonctionne PAS** :
+```processing
+pos_obstacles_x = pos_obstacles_x + 5;         // ❌ N'existe pas
+afficher_obstacles_x;                           // ❌ N'existe pas
+circle(pos_obstacles_x, pos_obstacles_y, ...); // ❌ N'existe pas
 ```
 
-### Ce que vous devez faire
+**Vous DEVEZ utiliser les indices** `[0]`, `[1]`, `[2]`, etc :
 
-Vous devez créer une fonction `tester_collision()` qui :
-1. Pour chaque obstacle, calcule la distance avec le joueur
-2. Vérifie si `distance < XXX` (somme des rayons)
-3. Si oui, réduit le score de 1
+pos_obstacles_x[0] est la position en x du premier obstacle
+pos_obstacles_x[1] est la position en x du deuxieme obstacle
 
-### Indications
+Un tableau est une **collection de variables séparées**. Vous devez toujours spécifier **lequel** avec l'indice.
 
-**Structure générale** :
+---
+
+### 2. Compléter les trois fonctions
+
+**Important** : Vous allez écrire chaque ligne à la main pour chaque obstacle. C'est du **copier-coller intensif**, et c'est volontaire !
+
+Cela vous montrera pourquoi les boucles existent (étape 7).
+
+#### `mise_a_jour_obstacles()`
+
+```processing
+void mise_a_jour_obstacles() {
+    // À COMPLÉTER
+    // Augmentez pos_obstacles_x pour CHAQUE obstacle
+    // Vous avez 4 obstacles, donc vous avez besoin de 4 lignes
+    // Chaque ligne doit modifier pos_obstacles_x[indice]
+}
+```
+
+**Indice** : Chaque ligne ressemble à `pos_obstacles_x[?] = pos_obstacles_x[?] + ...`
+
+#### `bloquer_obstacles_hors_ecran()`
+
+```processing
+void bloquer_obstacles_hors_ecran() {
+    // À COMPLÉTER
+    // Vérifiez CHAQUE obstacle
+    // Si pos_obstacles_x[indice] > width, remettez-le à 0
+    // Vous avez 4 obstacles, donc 4 conditions if
+}
+```
+
+#### `afficher_obstacles()`
+
+De même vous allez maintenant dessiner 4 cercles, au lieu d'un seul.
+
+
+---
+
+### 3. Adapter la collision
+
+Modifiez `tester_collision()` pour vérifier la collision avec **chaque obstacle**.
+
 ```processing
 void tester_collision() {
-    // Vérifier la collision avec l'obstacle
-    float distance;
-    distance = ... à compléter ...
+    // Collision avec chaque obstacle
+    // Vous avez 4 obstacles, donc 4 variables distance à créer
+    // float distance_obstacle? = dist(...);
+    // if (distance_obstacle? < 40) { score = score - 1; }
     
-    if (distance < XXX) {  // XXX = rayon_joueur + rayon_obstacle
-        // Faire quelque chose (on verra après)
+    // Bonus (pas de changement, mais vous pouvez l'ajouter)
+    float distance_bonus = dist(pos_joueur_x, pos_joueur_y, pos_bonus_x, pos_bonus_y);
+    if (distance_bonus < 20) {
+        score = score + 1;
     }
 }
 ```
 
-**Indices pour calculer la distance** :
-- Utilisez la fonction `dist()` 
-- Le premier point est la position du joueur
-- Le second point est la position de l'obstacle
-
-**Points importants** :
-- La variable `distance` est une **variable locale** (créée dans la fonction, utilisée une fois)
-- Cette variable va disparaitre à la fin de la fonction
-- Vous pouvez créer des variables locales pour organiser votre code
+**Indices** :
+- Créez 4 variables `distance_obstacle0`, `distance_obstacle1`, etc.
+- Chaque variable utilise `dist()` avec les positions du joueur et de l'obstacle
+- Pour chaque distance, vérifiez avec `if (distance_obstacle? < 40)`
 
 ---
 
-## Phase 2 : Affichage du score
+## le monde du copier coller 
 
-### Objectif
+Vous réaliser que le code contient énormement de copier coller avec 4 obstacles, imaginez donc avec 8. 
 
-Afficher le score à l'écran avec la fonction `text()`.
+**C'est exactement le problème que les boucles vont résoudre à l'étape 7** !
 
-### La fonction `text()`
-
-```processing
-textSize(40);          // Taille du texte
-fill(255);             // Couleur du texte (blanc)
-text("Score : " + score, 180, 380);  // Afficher le texte à la position (180, 380)
-```
-
-**Paramètres de `text()` :**
-- Premier argument : le texte à afficher (utilisez `+` pour concaténer du texte et des variables)
-- Deuxième argument : position X
-- Troisième argument : position Y
-
-
----
-
-## Phase 3 : Collision avec le bonus
-
-### Objectif
-
-Détecter quand le joueur touche le bonus et augmenter le score de 1.
-
-### Ce que vous devez faire
-
-Dans la fonction `tester_collision()`, après avoir vérifié la collision avec l'obstacle :
-1. Calculez la distance entre le joueur et le bonus
-2. Vérifiez si `distance < XXX` (somme des rayons)
-3. Si oui, augmentez le score de 1
-
-### Indications
-
-```processing
-void tester_collision() {
-    //  Collision1 avec obstacle
-    float distance_obstacle = dist(...);
-    if (...) {
-        // Réduire le score
-    }
-    
-    //  Collision2 avec bonus
-    float distance_bonus = dist(...);
-    if (...) {
-        // Augmenter le score
-    }
-}
-```
+Pour l'instant, écrivez chaque ligne à la main pour bien voir cette répétition.
