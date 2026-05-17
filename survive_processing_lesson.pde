@@ -8,6 +8,10 @@ float pos_obstacle_x = 80;
 float pos_obstacle_y = 380;
 float diametre_obstacle = 30;
 
+// Bonus
+float pos_bonus_x = 450;
+float pos_bonus_y = 300;
+float diametre_bonus = 10;
 
 
 void setup() {
@@ -24,10 +28,21 @@ void draw() {
     bloquer_joueur_hors_ecran();
     afficher_joueur();
 
+    // BONUS : Mise à jour, limitation, affichage
+    mise_a_jour_bonus();
+    bloquer_bonus_hors_ecran();
+    afficher_bonus();
+
+
     // OBSTACLES (de l'étape 1)
     mise_a_jour_obstacle();
     bloquer_obstacle_hors_ecran();
     afficher_obstacle();
+
+
+
+
+
 
 }
 
@@ -100,4 +115,24 @@ void afficher_obstacle() {
   fill(255, 0, 0);
     circle(pos_obstacle_x, pos_obstacle_y, diametre_obstacle);
 
+}
+
+
+void mise_a_jour_bonus() {
+  pos_bonus_x = pos_bonus_x + 10;
+}
+
+void bloquer_bonus_hors_ecran() {
+  if(pos_bonus_x > 640){
+   pos_bonus_x = 0;
+   pos_bonus_y = random(height);
+    
+  }
+  
+}
+
+
+void afficher_bonus() {
+  fill(0,20,20);
+  circle(pos_bonus_x, pos_bonus_y, diametre_bonus);
 }
