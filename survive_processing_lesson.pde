@@ -14,22 +14,22 @@ void setup() {
 void draw() {
 
     background(250);
-    mise_a_jour_obstacles();
-    bloquer_obstacles_hors_ecran();
-    afficher_obstacles();
+    mise_a_jour_obstacle();
+    bloquer_obstacle_hors_ecran();
+    afficher_obstacle();
 
 }
 
 
 
-void mise_a_jour_obstacles() {
+void mise_a_jour_obstacle() {
 
     pos_obstacle_x = pos_obstacle_x + 5;
-  
+
 }
 
 
-void bloquer_obstacles_hors_ecran() {
+void bloquer_obstacle_hors_ecran() {
 
     if (pos_obstacle_x > 640 ) {
       pos_obstacle_x = 0;
@@ -37,9 +37,9 @@ void bloquer_obstacles_hors_ecran() {
 }
 
 
-void afficher_obstacles() {
+void afficher_obstacle() {
   fill(255, 0, 0);
     circle(pos_obstacle_x, pos_obstacle_y, diametre_obstacle);
-  
+
 }
 
