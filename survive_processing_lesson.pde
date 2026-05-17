@@ -1,10 +1,13 @@
+// Boule du joueur
+float pos_joueur_x = 450;  // Position sûre au démarrage
+float pos_joueur_y = 200;
+float diametre_joueur = 30;
+
 // Obstacles (de l'étape 1 - complètement fonctionnel)
 float pos_obstacle_x = 80;
 float pos_obstacle_y = 380;
 float diametre_obstacle = 30;
 
-// Joueur (À COMPLÉTER)
-// Créez ici les trois variables du joueur
 
 
 void setup() {
@@ -18,6 +21,7 @@ void draw() {
 
     // JOUEUR : Mise à jour, affichage
     mise_a_jour_joueur();
+    bloquer_joueur_hors_ecran();
     afficher_joueur();
 
     // OBSTACLES (de l'étape 1)
@@ -29,12 +33,51 @@ void draw() {
 
 
 void mise_a_jour_joueur() {
-    // À COMPLÉTER
+  // Gestion des touches flèches avec keyCode
+  if (keyPressed) {
+    if (keyCode == LEFT) {
+      println("Flèche gauche appuyée");
+      pos_joueur_x = pos_joueur_x - 5;
+    }
+    if (keyCode == RIGHT) {
+      println("Flèche droite appuyée");
+      pos_joueur_x = pos_joueur_x + 5;
+    }
+    if (keyCode == UP) {
+      println("Flèche haut appuyée");
+      pos_joueur_y = pos_joueur_y - 5;
+    }
+    if (keyCode == DOWN) {
+      println("Flèche bas appuyée");
+      pos_joueur_y = pos_joueur_y + 5;
+    }
+  }
+}
+
+void bloquer_joueur_hors_ecran() {
+  // Vérifier les limites horizontales (gauche et droite)
+  if (pos_joueur_x < 0) {
+    pos_joueur_x = 0 ;
+  }
+  if (pos_joueur_x > width) {
+    pos_joueur_x = width ;
+  } 
+  
+
+  // Vérifier les limites verticales (haut et bas)
+  if (pos_joueur_y  < 0) {
+    pos_joueur_y = 0;
+  }
+
+  if (pos_joueur_y > height) {
+    pos_joueur_y = height ;
+  } 
 }
 
 
 void afficher_joueur() {
-    // À COMPLÉTER
+  fill(255);
+  circle(pos_joueur_x, pos_joueur_y, diametre_joueur);
 }
 
 

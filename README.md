@@ -1,6 +1,6 @@
 # Survive Processing Lesson
 
-## Étape 2 : Afficher et contrôler le joueur
+## Étape 3 : Limiter le joueur aux bords de l'écran
 
 ### Structure de la fonction `draw()`
 
@@ -10,8 +10,9 @@ Voici à quoi ressemblera votre fonction `draw()` une fois complétée :
 void draw() {
     background(250);
     
-    // JOUEUR : Mise à jour, affichage
+    // JOUEUR : Mise à jour, limitation, affichage
     mise_a_jour_joueur();
+    bloquer_joueur_hors_ecran();
     afficher_joueur();
     
     // OBSTACLES
@@ -21,82 +22,39 @@ void draw() {
 }
 ```
 
-### Objectif de l'étape 2
+### Objectif de l'étape 3
 
-Créer un joueur (cercle blanc) qui se déplace avec les touches flèches du clavier. Le joueur ne sera pas limité par les bords de l'écran (ce sera l'étape 3).
+Empêcher le joueur de sortir de l'écran. À l'étape 2, le joueur pouvait disparaître des bords. Maintenant, il faut vérifier que le joueur reste toujours à l'intérieur de la fenêtre.
 
 ### Ce que vous devez faire
 
-#### 1. Créer les variables du joueur
+Vous devez compléter la fonction `bloquer_joueur_hors_ecran()` qui vérifie les limites du joueur et l'empêche de sortir.
 
-Vous devez créer trois nouvelles variables pour le joueur (comme vous l'avez fait pour l'obstacle) :
-- Position horizontale du joueur
-- Position verticale du joueur
-- Diamètre du joueur
+#### Comment fonctionne le blocage
 
-**Indices** :
-- Placez ces variables au début du fichier, avant `setup()`
-- Inspirez-vous des variables de l'obstacle
-- Choisissez une position de départ au centre ou à droite de l'écran
-- Vous pouvez donner des noms plus clairs : par exemple `pos_joueur_x`, `pos_joueur_y`, `diametre_joueur`
+Imaginez les 4 bords de l'écran :
+- **Bord gauche** : position x = 0
+- **Bord droit** : position x = largeur de l'écran 
+- **Bord haut** : position y = 0
+- **Bord bas** : position y = hauteur de l'écran
 
-#### 2. Compléter `mise_a_jour_joueur()`
+Vous devez vérifier que le joueur ne sort pas de ces limites.
 
-Cette fonction doit déplacer le joueur en fonction des touches flèches appuyées.
+#### Indications pour coder
 
-**Ce qu'il faut faire** :
-- Vérifier si une touche est appuyée : `if (keyPressed)`
-- Vérifier quelle touche : utiliser `keyCode` et les constantes `LEFT`, `RIGHT`, `UP`, `DOWN`
-- Modifier la position du joueur en conséquence
+**Pour chaque bord, vous devez** :
+1. Vérifier si la position du joueur dépasse la limite avec une condition `if`
+2. Si oui, replacer le joueur à la limite
 
 **Exemple d'approche** :
-- Si flèche gauche appuyée → réduire `pos_joueur_x`
-- Si flèche droite appuyée → augmenter `pos_joueur_x`
-- Si flèche haut appuyée → réduire `pos_joueur_y`
-- Si flèche bas appuyée → augmenter `pos_joueur_y`
+- Si `pos_joueur_x < 0` (sort à gauche), remettez-le à 0
+- Si `pos_joueur_x > 640` (sort à droite), remettez-le à 640
+- Si `pos_joueur_y < 0` (sort en haut), remettez-le à 0
+- Si `pos_joueur_y > 480` (sort en bas), remettez-le à 480
 
-#### Mini exemple : Tester les touches du clavier
+**Variables utiles** :
+- `width` : largeur de l'écran (640)
+- `height` : hauteur de l'écran (480)
+- Vous pouvez utiliser `width` et `height` au lieu des chiffres, ça rend le code plus flexible !
 
-Pour comprendre comment fonctionnent `keyPressed` et `keyCode`, voici un mini exemple que vous pouvez tester :
-
-```processing
-void mise_a_jour_joueur() {
-    // Affiche dans la console quand une touche est appuyée
-    if (keyPressed) {
-        println("Une touche est appuyée !");
-        println("Code de la touche : " + keyCode);
-        
-        if (keyCode == LEFT) {
-            println("Flèche GAUCHE appuyée");
-        }
-        if (keyCode == RIGHT) {
-            println("Flèche DROITE appuyée");
-        }
-    }
-}
-```
-
-**Comment ça fonctionne :**
-1. `if (keyPressed)` vérifie si une touche est appuyée
-2. `println()` affiche des messages dans la console pour déboguer
-3. `keyCode == LEFT` vérifie si c'est la flèche gauche
-
-Vous pouvez ajouter les flèches `UP` et `DOWN` de la même façon !
-
-#### 3. Compléter `afficher_joueur()`
-
-Cette fonction doit dessiner le joueur à l'écran.
-
-**Ce qu'il faut faire** :
-- Définir la couleur du joueur avec `fill()` (blanc: 255, 255, 255)
-- Dessiner un cercle avec `circle()` en utilisant vos variables
-
-**Aide théorique** : Voir [MEMO_SHAPE.md](MEMO_SHAPE.md) pour apprendre à dessiner les formes
-
-### Fonctions et variables Processing à utiliser
-
-- `keyPressed` : booléen qui indique si une touche est appuyée
-- `keyCode` : code de la touche appuyée
-- Constantes de touches : `LEFT`, `RIGHT`, `UP`, `DOWN`
-- `circle(x, y, diamètre)` - Dessine un cercle
-- `fill(red, green, blue)` - Définit la couleur de remplissage
+**Aide théorique** : Voir [MEMO_IF.md](MEMO_IF.md) pour les conditions
