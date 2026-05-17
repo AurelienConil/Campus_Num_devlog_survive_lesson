@@ -3,9 +3,10 @@ float pos_obstacle_x = 80;
 float pos_obstacle_y = 380;
 float diametre_obstacle = 30;
 
-// Joueur (À COMPLÉTER)
-// Créez ici les trois variables du joueur
-
+// Boule du joueur
+float pos_joueur_x = 450;  // Position sûre au démarrage
+float pos_joueur_y = 200;
+float diametre_joueur = 30;
 
 void setup() {
   size(640, 480);
@@ -29,14 +30,32 @@ void draw() {
 
 
 void mise_a_jour_joueur() {
-    // À COMPLÉTER
+  // Gestion des touches flèches avec keyCode
+  if (keyPressed) {
+    if (keyCode == LEFT) {
+      println("Flèche gauche appuyée");
+      pos_joueur_x = pos_joueur_x - 5;
+    }
+    if (keyCode == RIGHT) {
+      println("Flèche droite appuyée");
+      pos_joueur_x = pos_joueur_x + 5;
+    }
+    if (keyCode == UP) {
+      println("Flèche haut appuyée");
+      pos_joueur_y = pos_joueur_y - 5;
+    }
+    if (keyCode == DOWN) {
+      println("Flèche bas appuyée");
+      pos_joueur_y = pos_joueur_y + 5;
+    }
+  }
 }
 
 
 void afficher_joueur() {
-    // À COMPLÉTER
+  fill(255);
+  circle(pos_joueur_x, pos_joueur_y, diametre_joueur);
 }
-
 
 void mise_a_jour_obstacle() {
 
