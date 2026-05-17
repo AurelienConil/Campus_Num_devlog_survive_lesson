@@ -13,6 +13,9 @@ float pos_bonus_x = 450;
 float pos_bonus_y = 300;
 float diametre_bonus = 10;
 
+//Score
+int score = 50;
+
 
 void setup() {
   size(640, 480);
@@ -38,6 +41,10 @@ void draw() {
     mise_a_jour_obstacle();
     bloquer_obstacle_hors_ecran();
     afficher_obstacle();
+
+    // TESTS COLLISION ET AFFICHAGE
+    tester_collision();
+    afficher_score();
 
 
 
@@ -135,4 +142,35 @@ void bloquer_bonus_hors_ecran() {
 void afficher_bonus() {
   fill(0,20,20);
   circle(pos_bonus_x, pos_bonus_y, diametre_bonus);
+}
+
+void tester_collision() {
+  // Diminiue le score avec un obstacle
+  float distance_obstacle = dist(pos_joueur_x, pos_joueur_y, pos_obstacle_x, pos_obstacle_y);
+  if (distance_obstacle < 40) {
+      // Affichage d'un cercle rouge pour montrer la collision
+      //fill(255, 0, 0);
+      //circle(pos_joueur_x, pos_joueur_y, diametre_joueur);
+      
+      score = score - 1;
+  }
+  
+  // Augmente le score avec le bonus
+  float distance_bonus = dist(pos_joueur_x, pos_joueur_y, pos_bonus_x, pos_bonus_y);
+  if (distance_bonus < 20) {
+    score = score + 1;
+  }
+  
+  
+
+  
+}
+
+
+
+void afficher_score() {
+
+  fill(120);
+  textSize(40);
+  text("Score : " + score, 180, 380);
 }
