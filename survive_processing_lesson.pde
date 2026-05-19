@@ -3,14 +3,9 @@ float pos_joueur_x = 450;  // Position sûre au démarrage
 float pos_joueur_y = 200;
 float diametre_joueur = 30;
 
-// Tracking des touches enfoncées
-boolean[] keys = new boolean[256];
-
-int score = 50;
-
-// Obstacles
-float[] pos_obstacles_x = {80, 80, 400, 400, 250, 80, 30, 130};
-float[] pos_obstacles_y = {385, 80, 80, 385, 250, 250, 80, 120};
+// Création de 8 obstacles
+float[] pos_obstacles_x = {80, 300, 200, 120, 400, 50, 350, 150};
+float[] pos_obstacles_y = {100, 200, 300, 400, 150, 350, 50, 250};
 float diametre_obstacle = 30;
 
 // Bonus
@@ -18,6 +13,8 @@ float pos_bonus_x = 450;
 float pos_bonus_y = 300;
 float diametre_bonus = 10;
 
+//Score
+int score = 50;
 
 
 void setup() {
@@ -26,10 +23,10 @@ void setup() {
 
 
 void draw() {
-  if (score > 0) {
-    background(150);
 
-    // JOUEUR : Mise à jour, limitation, affichage
+    background(250);
+
+    // JOUEUR : Mise à jour, affichage
     mise_a_jour_joueur();
     bloquer_joueur_hors_ecran();
     afficher_joueur();
@@ -39,21 +36,21 @@ void draw() {
     bloquer_bonus_hors_ecran();
     afficher_bonus();
 
-    // OBSTACLES : Mise à jour, limitation, affichage
+
+    // OBSTACLES (de l'étape 1)
     mise_a_jour_obstacles();
     bloquer_obstacles_hors_ecran();
     afficher_obstacles();
 
-    // TESTS ET AFFICHAGE
+    // TESTS COLLISION ET AFFICHAGE
     tester_collision();
     afficher_score();
-  } else {
-    background(0);
-    fill(255);
-    textSize(40);
-    text("FIN DU JEU", 170, 200);
-    text(score, 250, 350);
-  }
+
+
+
+
+
+
 }
 
 
@@ -78,7 +75,6 @@ void mise_a_jour_joueur() {
     }
   }
 }
-
 
 void bloquer_joueur_hors_ecran() {
   // Vérifier les limites horizontales (gauche et droite)
@@ -107,6 +103,29 @@ void afficher_joueur() {
 }
 
 
+void mise_a_jour_obstacles() {
+  for (int index = 0; index < pos_obstacles_x.length; index++) {
+    pos_obstacles_x[index] = pos_obstacles_x[index] + 5;
+  }
+}
+
+
+void bloquer_obstacles_hors_ecran() {
+  for (int index = 0; index < pos_obstacles_x.length; index++) {
+    if (pos_obstacles_x[index] > width) {
+      pos_obstacles_x[index] = 0;
+    }
+  }
+}
+
+
+void afficher_obstacles() {
+  fill(255, 0, 0);
+  for (int index = 0; index < pos_obstacles_x.length; index++) {
+    circle(pos_obstacles_x[index], pos_obstacles_y[index], diametre_obstacle);
+  }
+}
+
 
 void mise_a_jour_bonus() {
   pos_bonus_x = pos_bonus_x + 10;
@@ -127,63 +146,27 @@ void afficher_bonus() {
   circle(pos_bonus_x, pos_bonus_y, diametre_bonus);
 }
 
-
 void tester_collision() {
-  // Dminiue le score avec un obstacle
-  for (int index = 0; index < pos_obstacles_x.length; index++) {
-    float distance = dist(pos_joueur_x, pos_joueur_y, pos_obstacles_x[index], pos_obstacles_y[index]);
-    if (distance < 40) {
-      fill(255, 0, 0);
-      circle(pos_joueur_x, pos_joueur_y, diametre_joueur);
-      score = score - 1;
+    // Diminue le score avec chaque obstacle
+    for (int index = 0; index < pos_obstacles_x.length; index++) {
+      float distance = dist(pos_joueur_x, pos_joueur_y, pos_obstacles_x[index], pos_obstacles_y[index]);
+      if (distance < 40) {
+        score = score - 1;
+      }
     }
-  }
-  
-  // Augmente le score avec le bonus
-  float distance = dist(pos_joueur_x, pos_joueur_y, pos_bonus_x, pos_bonus_y);
-  if (distance < 20) {
-    score = score + 1;
-  }
-  
-  
-  
-  
-}
 
-
-
-
-
-void mise_a_jour_obstacles() {
-  for (int index = 0; index < pos_obstacles_x.length; index++) {
-    // Mouvement horizontal
-    pos_obstacles_x[index] = pos_obstacles_x[index] + 5;
-  }
-}
-
-
-void bloquer_obstacles_hors_ecran() {
-  for (int index = 0; index < pos_obstacles_x.length; index++) {
-    // Rebond horizontal
-
-    if (pos_obstacles_x[index] > 640 ) {
-      pos_obstacles_x[index] = 0;
+    // Augmente le score avec le bonus
+    float distance_bonus = dist(pos_joueur_x, pos_joueur_y, pos_bonus_x, pos_bonus_y);
+    if (distance_bonus < 20) {
+        score = score + 1;
     }
-  }
 }
 
-
-void afficher_obstacles() {
-  fill(255, 0, 0);
-  for (int index = 0; index < pos_obstacles_x.length; index++) {
-    circle(pos_obstacles_x[index], pos_obstacles_y[index], diametre_obstacle);
-  }
-}
 
 
 void afficher_score() {
 
-  fill(255);
+  fill(120);
   textSize(40);
   text("Score : " + score, 180, 380);
 }
